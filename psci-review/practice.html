@@ -13,7 +13,7 @@
 .badges{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}.badge{font-size:12px;color:var(--muted);border:1px solid var(--border);border-radius:999px;padding:4px 8px}.prompt{font-size:17px;font-weight:800;line-height:1.45;margin:9px 0 12px}
 .choice{display:block;width:100%;text-align:left;background:var(--panel2);color:var(--text);border:1px solid var(--border);padding:11px 12px;border-radius:10px;margin-top:8px;cursor:pointer}.choice.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}.choice.correct{border-color:var(--good);background:rgba(88,217,145,.12)}.choice.wrong{border-color:var(--bad);background:rgba(255,117,132,.12)}
 .explain{margin-top:10px;padding:10px;border-radius:10px;background:#0b1222;color:var(--muted);font-size:14px;line-height:1.45}.hidden{display:none!important}.stat{display:flex;justify-content:space-between;margin:10px 0}.big{font-size:34px;font-weight:900}.bar{height:9px;background:#080d18;border-radius:99px;overflow:hidden;margin:10px 0 14px}.bar span{display:block;height:100%;background:var(--good);width:0}
-textarea{width:100%;min-height:140px;background:#0b1222;color:var(--text);border:1px solid var(--border);border-radius:12px;padding:12px;font:inherit;resize:vertical}.rubric{margin-top:10px;display:grid;gap:7px}.rubric div{padding:9px 10px;background:#0c1426;border:1px solid var(--border);border-radius:9px;font-size:14px}.sectionTitle{font-size:24px;font-weight:900;margin:20px 0 10px}
+
 .warning{font-size:12px;color:var(--muted);line-height:1.4}
 @media(max-width:800px){.grid{grid-template-columns:1fr}}
 </style>
@@ -21,7 +21,7 @@ textarea{width:100%;min-height:140px;background:#0b1222;color:var(--text);border
 <body>
 <div class="wrap">
 <h1 class="title">PSCI 215 Practice Exam</h1>
-<div class="sub">30 randomized MCQs + 2 randomized FRQ drills. Answer order reshuffles every exam.</div>
+<div class="sub">40 randomized multiple-choice questions. Question order and answer positions reshuffle every exam.</div>
 <div class="top">
 <a class="link" href="index.html">← Back to Review</a>
 <button id="newExam" class="btn">New randomized exam</button>
@@ -31,19 +31,18 @@ textarea{width:100%;min-height:140px;background:#0b1222;color:var(--text);border
 <div class="grid">
 <main class="card">
 <div id="mcqSection"></div>
-<div class="sectionTitle">FRQ Practice</div>
-<div id="frqSection"></div>
+
 </main>
 <aside class="card">
 <div class="big" id="score">—</div>
 <div style="color:var(--muted)">MCQ score</div>
 <div class="bar"><span id="bar"></span></div>
-<div class="stat"><span>Answered</span><strong id="answered">0 / 30</strong></div>
+<div class="stat"><span>Answered</span><strong id="answered">0 / 40</strong></div>
 <div class="stat"><span>Correct</span><strong id="correct">—</strong></div>
 <div class="stat"><span>Wrong</span><strong id="wrong">—</strong></div>
 <div class="stat"><span>Unanswered</span><strong id="unanswered">—</strong></div>
 <hr style="border:0;border-top:1px solid var(--border);margin:15px 0">
-<div class="warning">Coverage: polling, scandals, negative campaigning, media attention, persuasion, big data, campaign effects, AI, party cleavages/polarization, voting rights, canvassing, young voters, and political socialization. The exact Nov. 3 fraud/interference packet is not included yet.</div>
+<div class="warning">Coverage: polling, scandals, negative campaigning, media attention, persuasion, big data, campaign effects, AI, party cleavages/polarization, voting rights, canvassing, young voters, political socialization, and cross-reading synthesis. The exact Nov. 3 fraud/interference packet is not included yet.</div>
 </aside>
 </div>
 </div>
@@ -121,24 +120,15 @@ const POOL = [
 {t:"Synthesis",s:"Cross-reading",q:"What common idea links Holbein & Hillygus with the Forbes political-socialization article?",a:"Important political inequalities can begin developing before citizens reach voting age.",d:["Political behavior is determined almost entirely by childhood political knowledge.","Adult institutions become unimportant after early socialization occurs.","Political ambition and voter turnout are simply two measures of the same behavior."],e:"Both readings locate the roots of later political inequality before adulthood."}
 ];
 
-const FRQS = [
-{p:"Explain why political campaigns can spend enormous resources while still producing relatively small persuasive effects. Use at least two assigned readings.",r:["Nickerson & Rogers 2020: partisanship, selective exposure, motivated reasoning, counter-messaging, or saturation.","Distinguish persuasion from mobilization or media visibility.","Use a second assigned source such as O'Keefe, Maier & Nai, or Nickerson & Rogers 2014.","Explain why small effects may still matter in close elections."]},
-{p:"Evaluate the claim: 'Negative campaigning is bad for democracy because it reduces turnout.' Use the assigned negative-campaigning readings.",r:["Krupnikov & Easter: demobilizing, mobilizing, and null possibilities.","Explain at least one mechanism such as negativity bias, information, or interest.","Use Maier & Nai to distinguish media attention from persuasion/turnout.","Avoid a universal claim that negativity always has one effect."]},
-{p:"A candidate is caught in a true scandal. Explain why the electoral consequence is not determined only by the severity of the misconduct.",r:["Partisan comparison or negative partisanship from the scandal news readings.","Clementson et al.: response strategy matters.","Apology/stealing thunder versus evasive responses.","Perceived cover-up → trustworthiness → behavioral intentions."]},
-{p:"Why can politically interested young citizens still fail to vote? Use Holbein & Hillygus and connect the argument to one additional assigned reading.",r:["Political motivation/intention is not sufficient.","Follow-through and noncognitive skills.","Institutional/procedural hurdles such as registration.","Connect to Gerber & Green, Waldman, or Forbes."]},
-{p:"Explain how the voting readings distinguish formal voting rights from the practical ability to participate and have equal political influence.",r:["Waldman: reapportionment/equal representation and voting-rights struggle.","One-person-one-vote cases or malapportionment.","Gerber & Green: mobilization can increase actual turnout.","Holbein & Hillygus: procedural hurdles/follow-through can still limit participation."]},
-{p:"How can campaigns combine big data and AI, and what limits or risks remain?",r:["Behavior, support, and responsiveness scores.","Targeting and experimentation.","AI scale, personalization, or dynamic content.","Risks such as hallucination, synthetic media, cybersecurity, inconsistency, or regulation."]}
-];
-
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-let exam=[],frqs=[],answers={},submitted=false;
-const mcq=document.getElementById("mcqSection"),frq=document.getElementById("frqSection");
+let exam=[],answers={},submitted=false;
+const mcq=document.getElementById("mcqSection");
 
 function buildExam(){
-  exam=shuffle(POOL).slice(0,30); frqs=shuffle(FRQS).slice(0,2); answers={}; submitted=false;
+  exam=shuffle(POOL).slice(0,40); answers={}; submitted=false;
   document.getElementById("score").textContent="—";document.getElementById("bar").style.width="0";
   document.getElementById("correct").textContent="—";document.getElementById("wrong").textContent="—";document.getElementById("unanswered").textContent="—";
-  renderMCQs();renderFRQs();updateAnswered();
+  renderMCQs();updateAnswered();
 }
 function renderMCQs(){
   mcq.innerHTML='<div class="sectionTitle">Multiple Choice</div>';
@@ -154,17 +144,7 @@ function renderMCQs(){
     const ex=document.createElement("div");ex.className="explain hidden";ex.id="ex"+qi;wrap.appendChild(ex);mcq.appendChild(wrap);
   });
 }
-function renderFRQs(){
-  frq.innerHTML="";
-  frqs.forEach((f,i)=>{
-    const box=document.createElement("div");box.className="qcard";
-    box.innerHTML='<div class="badges"><span class="badge">FRQ '+(i+1)+'</span></div><div class="prompt">'+f.p+'</div><textarea placeholder="Write a thesis + evidence outline before revealing the checklist."></textarea><button class="btn" style="margin-top:10px">Reveal checklist</button><div class="rubric hidden"></div>';
-    const btn=box.querySelector("button"),rub=box.querySelector(".rubric");
-    btn.onclick=()=>{rub.innerHTML=f.r.map(x=>'<div>✓ '+x+'</div>').join("");rub.classList.remove("hidden")};
-    frq.appendChild(box);
-  });
-}
-function updateAnswered(){document.getElementById("answered").textContent=Object.keys(answers).length+" / 30"}
+function updateAnswered(){document.getElementById("answered").textContent=Object.keys(answers).length+" / 40"}
 document.getElementById("submitExam").onclick=()=>{
   submitted=true;let correct=0;
   [...mcq.querySelectorAll(".qcard")].forEach((wrap,qi)=>{
@@ -177,7 +157,7 @@ document.getElementById("submitExam").onclick=()=>{
     const ex=document.getElementById("ex"+qi);ex.textContent=(chosen===q.a?"Correct. ":"Correct answer: "+q.a+" — ")+q.e;ex.classList.remove("hidden");
     if(chosen===q.a)correct++;
   });
-  const unanswered=30-Object.keys(answers).length,wrong=30-correct-unanswered,pct=Math.round(correct/30*100);
+  const unanswered=40-Object.keys(answers).length,wrong=40-correct-unanswered,pct=Math.round(correct/40*100);
   document.getElementById("score").textContent=pct+"%";document.getElementById("bar").style.width=pct+"%";
   document.getElementById("correct").textContent=correct;document.getElementById("wrong").textContent=wrong;document.getElementById("unanswered").textContent=unanswered;
   window.scrollTo({top:0,behavior:"smooth"});
